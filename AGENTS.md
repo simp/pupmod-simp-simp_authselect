@@ -79,11 +79,10 @@ The module is a single public class; there are no defines and no other classes.
 - **Docstrings are still scaffolding.** The class `@summary` is a literal
   `TODO:` placeholder (`init.pp`) which propagates into `REFERENCE.md`. If you
   touch the class, this is worth fixing and regenerating.
-- **`simp/oddjob` and `simp/compliance_markup` are declared dependencies but are
-  not referenced in `manifests/init.pp`.** They are pulled in as part of the
-  SIMP ecosystem (oddjob for authselect's privilege bridge, compliance_markup
-  for the SIMP compliance data hierarchy) rather than being `include`d directly
-  by this class — do not assume a manifest call site for them.
+- **`simp/oddjob` is a declared dependency but is not referenced in
+  `manifests/init.pp`.** It is pulled in as part of the SIMP ecosystem (for
+  authselect's privilege bridge) rather than being `include`d directly by this
+  class — do not assume a manifest call site for it.
 
 ## The `simp_options` / `simplib::lookup` seam
 
@@ -101,12 +100,11 @@ routing SIMP feature toggles through `simplib::lookup('simp_options::*', {
 
 ## Dependencies
 
-Module dependencies (from `metadata.json`) — all seven are hard dependencies;
+Module dependencies (from `metadata.json`) — all six are hard dependencies;
 there are **no** optional dependencies (no `simplib::assert_optional_dependency`
 calls anywhere in the module):
 
 - `simp/pam` `>= 7.0.0 < 10.0.0` (the `pam` class this module wraps)
-- `simp/compliance_markup` `>= 3.8.0 < 5.0.0`
 - `puppet/authselect` `>= 1.1.2 < 3.0.0` (the `authselect` class and its
   `custom_profiles` mechanism)
 - `simp/simp_options` `>= 1.0.0 < 4.0.0` (the `simp_options::authselect` toggle)
@@ -115,7 +113,7 @@ calls anywhere in the module):
 - `puppetlabs/stdlib` `>= 6.6.0 < 11.0.0`
 
 Fixture dependencies (from `.fixtures.yml`, checked out for test compilation):
-all seven runtime deps above, plus the module itself symlinked in.
+all six runtime deps above, plus the module itself symlinked in.
 
 Runtime requirement (from `metadata.json` `requirements`): `puppet
 >= 7.0.0 < 9.0.0`. Note this module names **`puppet`** and uses the older

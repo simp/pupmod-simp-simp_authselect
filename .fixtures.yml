@@ -2,7 +2,6 @@
 fixtures:
   repositories:
     authselect: https://github.com/voxpupuli/puppet-authselect.git
-    compliance_markup: https://github.com/simp/pupmod-simp-compliance_markup
     oddjob: https://github.com/simp/pupmod-simp-oddjob.git
     pam: https://github.com/simp/pupmod-simp-pam
     simp_options: https://github.com/simp/pupmod-simp-simp_options
